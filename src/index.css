@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: "Montserrat", sans-serif;
+  --font-alt: "Montserrat Alternates", sans-serif;
+
+  /* Brand & surface colors */
+  --color-brand: #ffb36c;
+  --color-brand-hover: #ffa14e;
+  --color-card: #e8e8e8;
+  --color-box: #d9d9d9;
+  --color-input: #e4e4e4;
+  --color-panel: #e8e8e8;
+
+  /* Text colors */
+  --color-placeholder: #878787;
+  --color-placeholder-soft: #ababab;
+
+  /* Custom breakpoints matching the layout spec
+     (mobile <768, tablet 768-1199, desktop >=1200) */
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1200px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #000;
+  background-color: #fff;
+}
+
+/* Reusable class for the orange pill buttons that repeat across the UI */
+@layer components {
+  .btn-pill {
+    @apply inline-flex items-center justify-center rounded-[10px] bg-brand
+      font-medium text-black transition-colors hover:bg-brand-hover
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}

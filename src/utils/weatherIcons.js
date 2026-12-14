@@ -1,0 +1,33 @@
+import {
+  WiDaySunny,
+  WiDayCloudy,
+  WiCloud,
+  WiCloudy,
+  WiRain,
+  WiShowers,
+  WiThunderstorm,
+  WiSnow,
+  WiFog,
+} from "react-icons/wi";
+
+// Match an OpenWeather description to a weather icon.
+const icons = {
+  "clear sky": WiDaySunny,
+  "few clouds": WiDayCloudy,
+  "scattered clouds": WiCloud,
+  "broken clouds": WiCloudy,
+  "overcast clouds": WiCloudy,
+  "light rain": WiShowers,
+  "moderate rain": WiRain,
+  rain: WiRain,
+  drizzle: WiShowers,
+  thunderstorm: WiThunderstorm,
+  snow: WiSnow,
+  mist: WiFog,
+  fog: WiFog,
+  haze: WiFog,
+};
+
+export function weatherIcon(condition) {
+  return icons[condition] || WiDaySunny;
+}
